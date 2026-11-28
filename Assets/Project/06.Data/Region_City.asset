@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de4aae8adce4b134cafb8926ad48aa88, type: 3}
+  m_Name: Region_City
+  m_EditorClassIdentifier:
+  regionName: "\uB3C4\uC2DC \uBB18\uC9C0"
+  maxStage: 3
+  gravePrefab: {fileID: 201328425565545857, guid: 8f0ae733c1494429a085d6de509da41a, type: 3}
+  specialPrefab: {fileID: 107217889894278999, guid: 71aba6692a6d4f568337ee205ca7b53a, type: 3}
+  specialChance: 0.1
+  specialRewardMultiple: 5
+  baseHp: 80
+  hpGrowth: 1.25
+  baseReward: 12
+  rewardGrowth: 1.2
+  baseQuota: 25
+  quotaStep: 5
+  maxGraves: 8
