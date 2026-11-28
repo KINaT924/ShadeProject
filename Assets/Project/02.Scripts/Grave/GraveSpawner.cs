@@ -15,6 +15,8 @@ public class GraveSpawner : MonoBehaviour
     [SerializeField] float respawnDelay = 1.5f; // 묘가 리스폰 되는 시간
     RegionData region;      // 지역 데이터
     int stageIdx;           // 스테이지 번호
+    float hpMul = 1f;       // 바퀴 수에 따른 체력 보정 배율
+    float rewardMul = 1f;   // 바퀴 수에 따른 보상 보정 배율
     bool isSpawning;        // 생성중인가?
 
     [Header("생성 구역")]
@@ -27,13 +29,15 @@ public class GraveSpawner : MonoBehaviour
 
     // 스테이지 시작할 때 StageManager에서 호출되는 메소드
     // 이전 스테이지의 묘를 전부 정리후 재 배치
-    public void SetupStage(RegionData regionData, int idx)
+    public void SetupStage(RegionData regionData, int idx, float hpMultiple, float rewardMultiple)
     {
         StopAllCoroutines();
         ClearGraves();
 
         region = regionData;
         stageIdx = idx;
+        hpMul = hpMultiple;
+        rewardMul = rewardMultiple;
         isSpawning = true;
 
         for (int i = 0; i < region.MaxGraves; i++)
@@ -58,12 +62,12 @@ public class GraveSpawner : MonoBehaviour
         bool isSpecial = region.RollSpecial();          // 이번 묘가 특수 묘인지 결정
         Grave prefab = isSpecial ? region.SpecialPrefab : region.GravePrefab;
 
-        int reward = region.GetReward(stageIdx);
+        int reward = Mathf.RoundToInt(region.GetReward(stageIdx) * rewardMul);
         if (isSpecial)
             reward = Mathf.RoundToInt(reward * region.SpecialRewardMultiple);
 
         Grave grave = Instantiate(prefab, pos, Quaternion.identity, transform);
-        grave.Init(region.GetHp(stageIdx), reward);                         // 스테이지 값을 적용한 채로 생성
+        grave.Init(region.GetHp(stageIdx) * hpMul, reward);                         // 스테이지 값을 적용한 채로 생성
         grave.BrokenGrave += HandleGraveBroken;         // 묘가 파괴되었을 때 해당 메소드 호출
     }
 

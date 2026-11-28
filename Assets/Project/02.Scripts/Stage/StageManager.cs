@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 /// <summary>
 /// 스테이지 진행을 관리하는 스크립트
@@ -17,7 +18,10 @@ public class StageManager : MonoBehaviour
 
     [Header("진행 설정")]
     [SerializeField] bool autoAdvance = true;       // 클리어 시 자동으로 다음진행
-    [SerializeField] float advenceDelay = 1f;       // 자동 진행 대기 시간
+    [FormerlySerializedAs("advenceDelay")]          // 이름을 변경해도 인스펙터값 그대로 유지
+    [SerializeField] float advanceDelay = 1f;       // 자동 진행 대기 시간
+    [SerializeField] float loopHpGrowth = 13f;      // 무한 루프용 한 바퀴 진행 후 묘 체력이 내려가지않게하는 보정 배율
+    [SerializeField] float loopRewardGrowth = 10f;  // 무한 루프용 한 바퀴 진행 후 혼 보상이 내려가지않게하는 보정 배율
 
     [Header("현재 진행 정보")]
     [SerializeField] int regionIdx;     // 현재지역
@@ -32,7 +36,9 @@ public class StageManager : MonoBehaviour
 
     public string StageName => $"{regionIdx + 1}-{stageIdx + 1}";       // 화면 표시용 스테이지 이름
     public bool IsCleared => isCleared;                                 // 클리어 여부 확인
-    public bool HasNextStage => stageIdx + 1 < regions[regionIdx].MaxStage || regionIdx + 1 < regions.Length;  // 다음 스테이지 존재 여부
+    public int RigionNum => regionIdx + 1;                              // 스테이지 이름 앞자리 확인용 (환생 조건)
+    RegionData CurRegion => regions[regionIdx % regions.Length];        // 지역 수로 나눈 나머지, 반복 체크용
+    int Loop => regionIdx / regions.Length;                             // 몇 바퀴 째인지 체크
 
     private void OnEnable()
     {
@@ -55,18 +61,20 @@ public class StageManager : MonoBehaviour
     // 할당량을 다시 세팅하고 스포너에게 스테이지에 알맞는 묘를 배치하라고 전달하는 역할
     void StartStage()
     {
-        RegionData region = regions[regionIdx];
+        RegionData region = CurRegion;
+        float hpMul = Mathf.Pow(loopHpGrowth, Loop);
+        float rewardMul = Mathf.Pow(loopRewardGrowth, Loop);
 
         brokenCount = 0;
         quota = region.GetQuota(stageIdx);
         isCleared = false;
 
         for (int i = 0; i < regionMaps.Length; i++)
-            regionMaps[i].SetActive(i == regionIdx);
+            regionMaps[i].SetActive(i == regionIdx % regions.Length);
 
-        spawner.SetupStage(region, stageIdx);
+        spawner.SetupStage(region, stageIdx, hpMul, rewardMul);
 
-        Debug.Log($"Stage : {StageName} {region.RegionName} 시작 - 할당량 {quota}, 묘 체력 : {region.GetHp(stageIdx): 0}"); 
+        Debug.Log($"Stage : {StageName} {region.RegionName} 시작 - 할당량 {quota}, 묘 체력 : {region.GetHp(stageIdx) * hpMul : 0}"); 
         StageChanged?.Invoke(StageName);
         QuotaChanged?.Invoke(brokenCount, quota);
     }
@@ -94,9 +102,6 @@ public class StageManager : MonoBehaviour
         Debug.Log($"Stage, {StageName} 클리어");
         StageCleared?.Invoke();
 
-        if (!HasNextStage)
-            return;
-
         spawner.StopSpawning();
         if (autoAdvance)
             StartCoroutine(AdvanceAfterDelay());
@@ -105,26 +110,36 @@ public class StageManager : MonoBehaviour
     // 다음 스테이지로 넘어가기 위한 딜레이
     IEnumerator AdvanceAfterDelay()
     {
-        yield return new WaitForSeconds(advenceDelay);
+        yield return new WaitForSeconds(advanceDelay);
         AdvanceStage();
     }
     
     // 다음 스테이지에 관한 메소드
     public void AdvanceStage()
     {
-        if (!IsCleared || !HasNextStage)
+        if (!IsCleared)
             return;
 
         StopAllCoroutines();
         stageIdx++;
 
-        if (stageIdx >= regions[regionIdx].MaxStage)
+        if (stageIdx >= CurRegion.MaxStage)
         {
             stageIdx = 0;
             regionIdx++;
-            Debug.Log($"Stage, 새 지역 입성 : {regions[regionIdx].RegionName}");
+            Debug.Log($"Stage, 새 지역 입성 : {CurRegion.RegionName}");
         }
 
+        StartStage();
+    }
+
+    // 환생할 때 호출되는 메소드
+    // 진행중인 정보량을 초기화하고 1-1부터 재시작
+    public void ResetStage()
+    {
+        StopAllCoroutines();
+        regionIdx = 0;
+        stageIdx = 0;
         StartStage();
     }
 }
