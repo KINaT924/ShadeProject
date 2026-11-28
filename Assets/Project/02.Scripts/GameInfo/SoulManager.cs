@@ -14,6 +14,7 @@ public class SoulManager : MonoBehaviour
 
     [Header("혼 관련")]
     [SerializeField] long soul;                     // 보유한 혼
+    float rewardMul = 1f;                           // 환생 강화로 늘어나는 보상 배율
     public event Action<long> SoulChanged;          // UI의 혼 수치 변경 알림
     public long Soul => soul;
 
@@ -39,7 +40,14 @@ public class SoulManager : MonoBehaviour
     // 묘가 파괴되었을 때 보상을 주기위해 호출
     void HandleGraveBroken(Grave grave)
     {
-        Add(grave.SoulReward);
+        // 기본 보상 * 환생 강화 보상 배율
+        Add((long)(grave.SoulReward * rewardMul));
+    }
+
+    // 환생 강화로 추가보상을 받을때 호출하는 메소드
+    public void SetRewardBonus(float bonus)
+    {
+        rewardMul = 1f + bonus;
     }
 
     // 혼을 추가하는 메소드

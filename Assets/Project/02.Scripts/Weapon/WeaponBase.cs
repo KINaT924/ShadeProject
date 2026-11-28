@@ -16,6 +16,12 @@ public abstract class WeaponBase : MonoBehaviour
     [SerializeField] protected float criMultiple = 2f;              // 치명타 배율
     float cooldownTimer;                                            // 다음 공격까지 남은 시간 0일 시 공격 가능
     float baseAtk;                                                  // 업그레이드 전의 기본공격력   
+    float baseInterval;                                             // 업그레이드 전의 기본 공속
+    float baseCri;                                                  // 업그레이드 전의 기본 치확
+    float atkAdd;                                                   // 혼 재화 소모의 강화 공격력 - 초기화
+    float atkMul = 1f;                                              // 환생 재화 소모 강화 공격력 - 초기화x
+    float spdBonus;                                                 // 환생 재화 소모 강화 공속 - 초기화 x
+    float criAdd;                                                   // 환생 재화 소모 강화 치확 - 초기화 x
 
     public float Atk => atk;                                        // UI 표시 현재 공격력
     public float Cri => cri;                                        // UI 표시 현재 치확
@@ -28,6 +34,8 @@ public abstract class WeaponBase : MonoBehaviour
     protected virtual void Awake()
     {
         baseAtk = atk;
+        baseInterval = attackInterval;
+        baseCri = cri;
     }
 
 
@@ -38,11 +46,31 @@ public abstract class WeaponBase : MonoBehaviour
             cooldownTimer -= Time.deltaTime;
     }
 
-    // 무기 강화를 할때마다 호출되는 메소드
-    public void SetAtkBonus(float atkAdd)
+    // 혼 재화로 무기 강화를 할때마다 호출되는 메소드
+    public void SetAtkBonus(float add)
     {
-        // 기본 공격력 + 강화공격력
-        atk = baseAtk + atkAdd;
+        atkAdd = add;
+        // 혼 강화로 이루어진 공격력만 계산하고 최종 스탯은 다음 메소드에서 계산
+        Recalc();
+    }
+
+    // 환생 강화를 할 때마다 호출되는 메소드
+    // 묘지기의 환생 재화 강화를 받아서 저장하고 최종 스탯 재계산
+    public void SetKeeperBonus(float atkPer, float spdPer, float criPlus)
+    {
+        atkMul = 1f + atkPer;
+        spdBonus = spdPer;
+        criAdd = criPlus;
+        Recalc();
+    }
+
+    // 기본값 + 혼 강화 + 환생 강화를 합쳐서 최종 스탯을 만드는 메소드
+    void Recalc()
+    {
+        // 공격력 = (기본 + 혼 강화) x 환생 배율, 공속은 간격을 줄이고, 치확은 100%를 넘지 않게 함
+        atk = (baseAtk + atkAdd) * atkMul;
+        attackInterval = baseInterval / (1f + spdBonus);
+        cri = Mathf.Clamp01(baseCri + criAdd);
     }
 
     // 공격 대상이 사거리 안에 있는지 확인
