@@ -16,7 +16,8 @@ public class SoulManager : MonoBehaviour
     [SerializeField] long soul;                     // 보유한 혼
     float rewardMul = 1f;                           // 환생 강화로 늘어나는 보상 배율
     public event Action<long> SoulChanged;          // UI의 혼 수치 변경 알림
-    public long Soul => soul;
+    public long Soul => soul;                       // UI 표시용 혼 보유량
+    public float RewardMul => rewardMul;            // UI 표시용 혼 보상 배율
 
 
     private void OnEnable()

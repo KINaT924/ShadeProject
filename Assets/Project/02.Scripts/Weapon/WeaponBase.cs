@@ -25,6 +25,7 @@ public abstract class WeaponBase : MonoBehaviour
 
     public float Atk => atk;                                        // UI 표시 현재 공격력
     public float Cri => cri;                                        // UI 표시 현재 치확
+    public float CriMultiple => criMultiple;                        // UI 표시 치확 배율
     public float AttackInterval => attackInterval;                  // UI 표시 현재 공속
     public float Range => range;                                    // 사거리를 읽기 위한 프로퍼티
 

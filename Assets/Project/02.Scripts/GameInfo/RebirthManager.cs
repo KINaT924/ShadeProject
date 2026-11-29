@@ -27,7 +27,7 @@ public class RebirthManager : MonoBehaviour
     public int NeedRegion => needRegin;
     public bool CanRebirth => stageMng.RigionNum >= needRegin;                  // 환생 가능 조건 체크
     public long RewardPreview => CanRebirth ? (stageMng.RigionNum - needRegin + 1) * coinPerRegion : 0;     // 환생 시 받을 재화
-
+    public int RebirthCount => rebirthCount;        // UI 표시용 누적 환생 횟수 
 
     private void Start()
     {
