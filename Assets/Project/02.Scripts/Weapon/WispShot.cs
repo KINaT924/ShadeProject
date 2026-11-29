@@ -37,7 +37,7 @@ public class WispShot : MonoBehaviour
         turnSpeed += turnAccel * Time.deltaTime;
         dir = Vector3.RotateTowards(dir, to.normalized, turnSpeed * Mathf.Deg2Rad * Time.deltaTime, 0f);
         transform.position += (Vector3)(dir * speed * Time.deltaTime);
-        transform.rotation = Quaternion.Euler(0f,0f,Mathf.Atan2(dir.x, dir.y) * Mathf.Rad2Deg);
+        transform.rotation = Quaternion.Euler(0f,0f,Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg);
     }
 
     // 랜턴이 생성 직후 호출

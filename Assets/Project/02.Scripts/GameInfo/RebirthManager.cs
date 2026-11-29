@@ -12,6 +12,7 @@ public class RebirthManager : MonoBehaviour
     [SerializeField] StageManager stageMng;             // 지역 확인 + 환생시 초기화해야할 지역에 대한 참조
     [SerializeField] SoulManager soulMng;               // 혼 초기화용 참조
     [SerializeField] UpgradeManager upgradeMng;         // 혼을 사용하는 강화 수단에 대한 초기화 참조
+    [SerializeField] LanternManager lanternMng;         // 환생시 랜턴 잠금용 참조
 
     [Header("환생 설정")]
     [SerializeField] int needRegin = 2;                 // 해당 지역에 도달 시 환생 가능
@@ -45,9 +46,12 @@ public class RebirthManager : MonoBehaviour
         coin += RewardPreview;          // 스테이지 초기화 직전에 먼저 재화부터 지급 
         rebirthCount++;
 
+        SoundManager.i.Play(eSFX.REBIRTH);
+
         // 혼재화 소모 강화 전부 초기화 + 지역
         soulMng.ResetSoul();
         upgradeMng.ResetAll();
+        lanternMng.ResetAll();
         stageMng.ResetStage();
 
         CoinChanged?.Invoke(coin);

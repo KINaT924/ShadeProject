@@ -40,7 +40,7 @@ public abstract class LanternWeapon : WeaponBase
                 continue;
 
             float sqr = ((Vector2)g.transform.position - pos).sqrMagnitude;
-            if(sqr > nearestSqr)
+            if(sqr < nearestSqr)
             {
                 nearestSqr = sqr;
                 nearest = g;

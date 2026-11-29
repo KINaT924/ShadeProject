@@ -19,6 +19,7 @@ public class KeeperController : MonoBehaviour
     [SerializeField] float reTargetInterval = 0.25f;        // 가까운 묘를 탐색하는 주기
     [SerializeField] eSTATE state = eSTATE.IDLE;            // 현재 묘지기 상태
     float reTargetTimer;                                    // 재탐색 쿨타임
+    float speedMul = 1f;                                    // 스킬 버프로 인한 이동 속도 배율
 
     [Header("무기관련")]
     [SerializeField] WeaponBase shovel;                     // 기본 무기 - 삽
@@ -133,7 +134,7 @@ public class KeeperController : MonoBehaviour
     {
         // 현재 위치와 목표 위치로 이동할 때 속도값 기입하여 해당 프레임동안 이동
         Vector2 curPos = transform.position;
-        Vector2 nextPos = Vector2.MoveTowards(curPos, des, moveSpeed * Time.deltaTime);
+        Vector2 nextPos = Vector2.MoveTowards(curPos, des, moveSpeed * speedMul * Time.deltaTime);
         transform.position = nextPos;
 
         float dirX = des.x - curPos.x;
@@ -142,5 +143,10 @@ public class KeeperController : MonoBehaviour
             // 묘지기 외형을 이동하는 외형 자세로 변경
             bodySr.flipX = dirX < 0f;
         }
+    }
+
+    public void SetSpeedMul(float mul)
+    {
+        speedMul = mul;
     }
 }

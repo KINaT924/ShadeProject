@@ -62,6 +62,8 @@ public class RebirthUpgradeManager : MonoBehaviour
         if (!rebirthMng.TrySpend(info.Cost))
             return false;
 
+        SoundManager.i.Play(eSFX.UPGRADE);
+
         // 성공 시 레벨올리고 스탯 재계산
         info.lv++;
         ApplyAll();

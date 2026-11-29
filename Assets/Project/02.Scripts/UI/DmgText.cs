@@ -26,7 +26,7 @@ public class DmgText : MonoBehaviour
 
         // 위치
         if (isCri)
-            transform.localPosition *= 1.4f;
+            transform.localScale *= 1.4f;
         startPos = transform.position;
     }
 

@@ -12,6 +12,7 @@ public class TabMenu : MonoBehaviour
     // 탭 버튼의 Onclick을 통해 연결시킬 메소드
     public void Open(int idx)
     {
+        SoundManager.i.Play(eSFX.CLICK);
         bool wasOpen = panels[idx].activeSelf;
 
         for (int i = 0; i < panels.Length; i++)

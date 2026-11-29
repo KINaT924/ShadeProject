@@ -31,7 +31,7 @@ public class CameraFollow : MonoBehaviour
         desired.z = transform.position.z;
 
         // 카메라가 부드럽게 따라가기 위한 설정
-        transform.position = Vector3.SmoothDamp(followPos, desired, ref velocity, smoothTime);
+        followPos = Vector3.SmoothDamp(followPos, desired, ref velocity, smoothTime);
 
         Vector3 shake = Vector3.zero;
         if(shakeTimer > 0f)

@@ -46,6 +46,8 @@ public class UpgradeManager : MonoBehaviour
         if (!soulMng.TrySpend(info.Cost))
             return false;
 
+        SoundManager.i.Play(eSFX.UPGRADE);
+
         // 성공 시 해당 항목 레벨을 올리고 스탯 계산
         info.lv++;
         ApplyAll();

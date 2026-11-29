@@ -15,6 +15,8 @@ public class SoulManager : MonoBehaviour
     [Header("혼 관련")]
     [SerializeField] long soul;                     // 보유한 혼
     float rewardMul = 1f;                           // 환생 강화로 늘어나는 보상 배율
+    float buffMul = 1f;                             // 스킬 버프로 인한 보상 배율 
+
     public event Action<long> SoulChanged;          // UI의 혼 수치 변경 알림
     public long Soul => soul;                       // UI 표시용 혼 보유량
     public float RewardMul => rewardMul;            // UI 표시용 혼 보상 배율
@@ -42,13 +44,19 @@ public class SoulManager : MonoBehaviour
     void HandleGraveBroken(Grave grave)
     {
         // 기본 보상 * 환생 강화 보상 배율
-        Add((long)(grave.SoulReward * rewardMul));
+        Add((long)(grave.SoulReward * rewardMul * buffMul));
     }
 
     // 환생 강화로 추가보상을 받을때 호출하는 메소드
     public void SetRewardBonus(float bonus)
     {
         rewardMul = 1f + bonus;
+    }
+
+    // 수확 스킬이 켜지거나 비활성화 될 때 호출
+    public void SetBuffMul(float mul)
+    {
+        buffMul = mul;
     }
 
     // 혼을 추가하는 메소드

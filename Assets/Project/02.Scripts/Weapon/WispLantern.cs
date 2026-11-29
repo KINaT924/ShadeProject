@@ -11,7 +11,7 @@ public class WispLantern : LanternWeapon
 {
     [Header("도깨비불")]
     [SerializeField] WispShot shotPrefab;       // 유도탄 프리팹
-    [SerializeField] int shotCount;             // 기본 발사 수량
+    [SerializeField] int shotCount = 2;         // 기본 발사 수량
     [SerializeField] float spreadAngle = 30f;   // 양 끝 탄이 벌어지는 각도
     int extraShot;                              // 고유 강화로 늘어난 발사 수
 
