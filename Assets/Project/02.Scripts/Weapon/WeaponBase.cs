@@ -22,6 +22,10 @@ public abstract class WeaponBase : MonoBehaviour
     float atkMul = 1f;                                              // 환생 재화 소모 강화 공격력 - 초기화x
     float spdBonus;                                                 // 환생 재화 소모 강화 공속 - 초기화 x
     float criAdd;                                                   // 환생 재화 소모 강화 치확 - 초기화 x
+    float buffSpd;                                                  // 광분 - 스킬 버프의 공속보너스
+    float buffCri;                                                  // 집중 - 스킬 버프의 치확보너스
+    protected float uniqueSpd;                                      // 무기 고유 강화 공속보너스
+    bool isInit;                                                    // 기본값 체크용
 
     public float Atk => atk;                                        // UI 표시 현재 공격력
     public float Cri => cri;                                        // UI 표시 현재 치확
@@ -31,12 +35,9 @@ public abstract class WeaponBase : MonoBehaviour
 
 
     // 게임 시작 시 스탯을 인스펙터에 입력된 값으로 기본값으로 설정
-    // 업그레이드는 이 값에서 추가로 더해 다시 계산
     protected virtual void Awake()
     {
-        baseAtk = atk;
-        baseInterval = attackInterval;
-        baseCri = cri;
+       InitBase();
     }
 
 
@@ -46,6 +47,20 @@ public abstract class WeaponBase : MonoBehaviour
         if (cooldownTimer > 0f)
             cooldownTimer -= Time.deltaTime;
     }
+
+    // 기본값을 한번 저장 저장하는 메소드
+    // 랜턴은 Awake보다 먼저 호출하기에 Recalc메소드에서도 호출
+    void InitBase()
+    {
+        if (isInit)
+            return;
+
+        isInit = true;
+        baseAtk = atk;
+        baseInterval = attackInterval;
+        baseCri = cri;
+    }
+
 
     // 혼 재화로 무기 강화를 할때마다 호출되는 메소드
     public void SetAtkBonus(float add)
@@ -65,13 +80,29 @@ public abstract class WeaponBase : MonoBehaviour
         Recalc();
     }
 
-    // 기본값 + 혼 강화 + 환생 강화를 합쳐서 최종 스탯을 만드는 메소드
-    void Recalc()
+    // 스킬 버프가 활성화 or 비활성화 될때마다 스킬매니저에서 호출
+    public void SetBuff(float spdPer, float criPlus)
     {
+        buffSpd = spdPer;
+        buffCri = criPlus;
+        Recalc();
+    }
+
+    // 무기 고유 강화를 할 때 호출
+    // slot마다 무엇이 올라가는지 무기마다 다르기때문에 자식이 덮어서 사용
+    public virtual void SetUnique(int slot, float value)
+    {
+
+    }
+
+    // 기본값 + 혼 강화 + 환생 강화를 합쳐서 최종 스탯을 만드는 메소드
+    protected void Recalc()
+    {
+        InitBase();
         // 공격력 = (기본 + 혼 강화) x 환생 배율, 공속은 간격을 줄이고, 치확은 100%를 넘지 않게 함
         atk = (baseAtk + atkAdd) * atkMul;
-        attackInterval = baseInterval / (1f + spdBonus);
-        cri = Mathf.Clamp01(baseCri + criAdd);
+        attackInterval = baseInterval / (1f + spdBonus + buffSpd + uniqueSpd);
+        cri = Mathf.Clamp01(baseCri + criAdd + buffCri);
     }
 
     // 공격 대상이 사거리 안에 있는지 확인

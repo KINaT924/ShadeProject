@@ -67,6 +67,10 @@ public class KeeperController : MonoBehaviour
         else
         {
             state = eSTATE.ATTACKING;
+
+            // 제자리 공격 중에도 묘쪽을 향해 바라보게
+            if (bodySr != null)
+                bodySr.flipX = curTarget.transform.position.x < transform.position.x;
         }
 
         // 묘지기는 삽으로 공격

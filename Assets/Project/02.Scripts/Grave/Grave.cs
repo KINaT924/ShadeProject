@@ -33,6 +33,7 @@ public class Grave : MonoBehaviour
     public bool IsAlive => curHp > 0f && isActiveAndEnabled;      // Hp가 존재하는지, 활성화 상태인지 체크
     public int SoulReward => soulReward;    // 보상량 체크
     public float HpRatio => curHp / maxHp;  // 체력의 비율 체크. UI용
+    public Vector3 Center => transform.position + Vector3.up * 0.5f;
 
     private void Awake()
     {
@@ -70,9 +71,10 @@ public class Grave : MonoBehaviour
             return;
 
         curHp -= dmg;       // 현재 체력 감소
-        Debug.Log($"{name} 피격 : {dmg : 0}{(isCri ? " (치명타 - !)" : "")} >> 남은 체력 {Mathf.Max(curHp, 0) : 0}/{maxHp : 0}");        // 데미지 확인용
-
         PlayHitFlash();
+
+        FxManager.i.Hit(Center, dmg, isCri);
+        SoundManager.i.Play(isCri ? eSFX.CRIT : eSFX.HIT);
 
         // 해당 묘의 체력이 0이되어 파괴되면
         if (curHp <= 0f)
@@ -86,8 +88,10 @@ public class Grave : MonoBehaviour
     void Break()
     {
         curHp = 0f;
-        Debug.Log($"{name} 파묘 !, 보상 지급 : {soulReward}");        // 보상 확인용
+        //Debug.Log($"{name} 파묘 !, 보상 지급 : {soulReward}");        // 보상 확인용
         BrokenGrave?.Invoke(this);          // 호출
+        FxManager.i.Break(transform.position, Center);
+        SoundManager.i.Play(eSFX.BREAK);
         Destroy(gameObject);                // 오브젝트 삭제
     }
 

@@ -39,6 +39,7 @@ public class StageManager : MonoBehaviour
     public int RigionNum => regionIdx + 1;                              // 스테이지 이름 앞자리 확인용 (환생 조건)
     RegionData CurRegion => regions[regionIdx % regions.Length];        // 지역 수로 나눈 나머지, 반복 체크용
     int Loop => regionIdx / regions.Length;                             // 몇 바퀴 째인지 체크
+    public int Mapidx => regionIdx % regions.Length;                    // 현재 지역 종류, BGM 연결용
 
     private void OnEnable()
     {
@@ -101,6 +102,8 @@ public class StageManager : MonoBehaviour
         isCleared = true;
         Debug.Log($"Stage, {StageName} 클리어");
         StageCleared?.Invoke();
+
+        SoundManager.i.Play(eSFX.CLEAR);
 
         spawner.StopSpawning();
         if (autoAdvance)

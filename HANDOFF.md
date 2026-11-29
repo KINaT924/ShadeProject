@@ -5,7 +5,8 @@
 - 엔진과 플랫폼: Unity 6000.3.8f1, URP 2D, Android, 세로 화면 (기준 해상도 1080×1920)
 - 저장소: KINaT924/Sparta_Project (main 브랜치)
 - 갱신일: 2026-11-29
-- 진행도: 약 45% (과제 기준)
+- 진행도: 약 55% (과제 기준)
+- 작업 안내서: `GUIDE_1-4.md` (1~4단계 스크립트와 Unity 연결 순서). **L1084까지 완료**
 - 최종 결과물:
   1. 폰에서 실행되는 APK
   2. 과제 소개서 PDF. 코어 루프 구현 여부, 인게임 설계, 설계 의도를 담아요.
@@ -94,15 +95,25 @@
 |---|---|
 | `Player/KeeperController.cs` | 가장 가까운 묘를 자동으로 쫓아가고, 사거리 안에 들어오면 무기를 발동해요. isMoving 애니메이션도 여기서 처리해요 |
 | `Player/eSTATE` | IDLE, MOVING, ATTACKING 상태예요 |
-| `Weapon/WeaponBase.cs` | 무기 공통 베이스예요. 최종 스탯은 `Recalc()`에서 계산해요: (기본 + 혼 강화) × 환생 배율, 공속, 치확. `SetAtkBonus`는 혼 강화, `SetKeeperBonus`는 환생 강화예요 |
-| `Weapon/ShovelWeapon.cs` | 삽 공격이에요. Attack 트리거를 발동하고, 지금은 즉시 데미지가 들어가요 |
+| `Weapon/WeaponBase.cs` | 무기 공통 베이스예요. 최종 스탯은 `Recalc()`에서 계산해요: (기본 + 혼 강화) × 환생 배율, 공속(환생+버프+고유), 치확(환생+버프). `SetAtkBonus`는 혼 강화, `SetKeeperBonus`는 환생 강화, `SetBuff`는 스킬 버프, `SetUnique`는 무기 고유 강화예요. `InitBase`로 꺼진 채 시작하는 랜턴의 기본값 버그를 막아요 |
+| `Weapon/ShovelWeapon.cs` | 삽 공격이에요. Attack 트리거를 발동하고, 8번 프레임의 `OnHitFrame()`에서 데미지가 들어가요. 고유 강화(넓은 삽질, 연속 삽질) 코드도 미리 들어 있어요 |
+| `Player/AnimEventRelay.cs` | Body의 Animation Event(`HitFrame`)를 삽의 `OnHitFrame`으로 전달해요 |
+| `GameInfo/SoundManager.cs` | 지역별 BGM과 효과음(`eSFX`)을 재생해요. `SoundManager.i.Play(eSFX.HIT)`처럼 불러요 |
+| `GameInfo/FxManager.cs` | 피격(불꽃, 데미지 숫자, 치명타 흔들림)과 파괴(먼지, 혼 구슬, 흔들림) 연출을 만들어요 |
+| `GameInfo/FxAnim.cs` | 스프라이트 프레임 애니메이션이에요. 한 번 재생 후 삭제되거나 반복해요 |
+| `GameInfo/SoulOrb.cs`, `UI/DmgText.cs` | 혼 구슬이 HUD로 날아가는 연출, 떠오르는 데미지 숫자예요 |
+| `Weapon/LanternWeapon.cs` | 랜턴 공통 부모(abstract)예요. 둥실 떠다니며 `FindTarget()`으로 목표를 찾아 자동 공격해요 |
+| `Weapon/WispLantern.cs`, `WispShot.cs` | 도깨비불: 가까운 묘에 유도탄을 부채꼴로 쏴요 |
+| `Weapon/PoisonLantern.cs`, `PoisonPool.cs` | 포이즌: 사거리 안 무작위 묘 자리에 독 장판을 깔아요 |
+| `Weapon/MoonLantern.cs`, `MoonBeam.cs` | 달빛: 가까운 묘 방향 직선 레이저로 줄 위의 묘를 모두 때려요 |
+| `GameInfo/LanternManager.cs` | 혼으로 랜턴을 순서대로 해금하고, 환생하면 다시 잠가요 |
 | `Grave/Grave.cs`, `GraveSpawner.cs` | 묘의 체력, 피격, 파괴, 보상을 처리해요. 스포너는 `SetupStage(region, idx, hpMul, rewardMul)`로 묘를 만들어요 |
 | `Stage/RegionData.cs`, `StageManager.cs` | 지역 데이터와 스테이지 진행을 맡아요. `RigionNum`, `Loop`, `ResetStage()`가 있어요 |
 | `GameInfo/SoulManager.cs` | 혼을 획득하고 소비하고 초기화해요. `SetRewardBonus`로 보상 배율을 받아요 |
 | `GameInfo/UpgradeManager.cs` | 혼으로 하는 무기별 데미지 강화예요. 환생하면 `ResetAll()`로 초기화돼요 |
 | `GameInfo/RebirthManager.cs` | 환생 조건, 환생 재화 지급과 소비(`TrySpend`)예요. `RebirthCount`가 있어요 |
 | `GameInfo/RebirthUpgradeManager.cs` | 환생 재화로 하는 강화예요(`eREBIRTH`: ATK, SPEED, CRI, REWARD, SLOT). 무기와 혼 매니저에 보너스를 적용해요 |
-| `GameInfo/CameraFollow.cs` | 카메라가 묘지기를 따라가요 |
+| `GameInfo/CameraFollow.cs` | 카메라가 묘지기를 따라가요. `Shake(power, time)`로 화면을 흔들어요 |
 | `UI/HUD.cs` | 혼, 스테이지, 할당량을 표시해요 |
 | `UI/UpgradeSlot.cs` | 혼 강화 슬롯이에요 |
 | `UI/RebirthPanel.cs` | 환생 조건, 받을 재화, 보유 재화, 환생 버튼이에요 |
@@ -115,7 +126,10 @@
 - **GraveSpawner:** 생성 영역은 8×12예요.
 - **Maps:** 마을, 도시, 수도 맵이에요.
 - **Main Camera:** Pixel Perfect 설정이에요(PPU 32, 288×512).
-- **Managers:** StageManager, SoulManager, UpgradeManager(삽 1칸), RebirthManager, RebirthUpgradeManager(5칸)가 있어요.
+- **Managers:** StageManager, SoulManager, UpgradeManager(삽 1칸), RebirthManager, RebirthUpgradeManager(5칸), SoundManager(Audio Source 2개), FxManager가 있어요.
+- **Keeper/Body:** AnimEventRelay가 붙어 있고, Keeper_Attack 클립에 `HitFrame` 이벤트가 있어요.
+- **이펙트 프리팹:** `04.Prefabs/FX/`(Fx_Hit, Fx_Crit, Fx_Break, SoulOrb), `04.Prefabs/DmgText.prefab`
+- BGM 3개는 Streaming + Vorbis로 바꿨어요.
 - **Canvas:** HUD, UpgradePanel, CharacterPanel(StatPanel), WeaponPanel(비어 있음), RebirthPanel(ScrollView에 슬롯 4개), BottomTabBar가 있어요.
 - **프리팹:** `04.Prefabs/UpgradeSlot_1.prefab`은 환생 강화 슬롯이에요.
   - 매니저 레퍼런스는 프리팹에 저장되지 않아요. 씬에 놓인 슬롯마다 직접 연결해요.
@@ -155,16 +169,20 @@
 
 ## 3. 다음 할 일 (우선순위 순)
 
-바로 다음은 코드 안내 차례예요. **타격감·사운드부터 할지, 랜턴부터 할지** 정해야 해요.
+`GUIDE_1-4.md` 순서대로 진행해요. **지금은 2단계 중간이에요.**
+- ✅ 0단계(WeaponBase 공통 수정), 1단계 스크립트와 Unity 연결
+- ⚠️ 1단계 남은 것: 효과음 한 줄 4곳(TabMenu, UpgradeManager, RebirthUpgradeManager, RebirthManager, GUIDE L555)
+- ✅ 2단계 스크립트: LanternWeapon ~ LanternManager (GUIDE L1084까지)
+- ⏭️ 바로 다음: `UI/UnlockSlot.cs`(L1087) → RebirthManager 랜턴 잠금(L1156) → 2단계 Unity 연결(L1166)
 
-1. **타격감과 사운드**
+1. ~~**타격감과 사운드**~~ (완료, 위 효과음 4곳만 남음)
    - SoundManager를 만들어서 효과음과 지역별 BGM을 재생해요.
    - 타격 이펙트, 치명타 이펙트, 묘 파괴 이펙트를 붙여요.
    - 혼 구슬이 HUD로 날아가게 해요.
    - 데미지 숫자와 화면 흔들림을 넣어요.
    - Attack 8번 프레임에 Animation Event를 넣어서 그때 데미지가 들어가게 해요.
    - 제자리에서 공격할 때도 묘 쪽을 바라보게 해요.
-2. **랜턴 3종**
+2. **랜턴 3종** (진행 중: 스크립트 대부분 완료, 해금 UI와 Unity 연결 남음)
    - LanternWeapon이 WeaponBase를 상속해요. 랜턴은 각자 Update에서 직접 타겟을 찾아요.
    - 발사체, 장판, 레이저 스크립트를 만들어요.
    - 혼으로 순서대로 해금하는 UI를 만들어요.
@@ -180,7 +198,7 @@
 - [ ] 랜턴 해금이 환생 시 초기화되는 게 맞는지 확정해요.
 - [ ] `Electronic Highway Sign SDF`의 Fallback을 neodgm으로 바꾸고, GraveKeeperHangulDot 파일 3개를 지워요.
 - [ ] neodgm의 OFL 라이선스 파일을 `03.Art/Fonts`에 넣어요.
-- [ ] BGM의 Import Settings를 Vorbis 압축으로 바꿔요. 지금 wav 3개가 합쳐서 약 5.5MB예요.
+- [x] BGM의 Import Settings를 Vorbis 압축으로 바꿔요.
 - [ ] `Keeper_Sheet.png`와 `Lantern.png`의 Compression이 None인지 확인해요.
 - [ ] 보상이 `int`라서 27-1 근처에서 넘칠 수 있어요. 나중에 `long`으로 바꿔요.
 - [ ] 환생 확인 팝업이 아직 없어요.

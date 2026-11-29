@@ -12,6 +12,14 @@ public class CameraFollow : MonoBehaviour
     [SerializeField] Vector2 offset = new Vector2(0f, -2f);         // 카메라 위치 보정값
     [SerializeField] float smoothTime = 0.15f;                      // 카메라가 따라가는데 걸리는 시간
     Vector3 velocity;       // 현재 속도 값
+    Vector3 followPos;      // 흔들림 없이 따라가는 위치
+    float shakePower;       // 흔들림 세기
+    float shakeTimer;       // 남은 흔들림 시간
+
+    private void Awake()
+    {
+        followPos = transform.position;
+    }
 
 
     private void LateUpdate()
@@ -23,6 +31,21 @@ public class CameraFollow : MonoBehaviour
         desired.z = transform.position.z;
 
         // 카메라가 부드럽게 따라가기 위한 설정
-        transform.position = Vector3.SmoothDamp(transform.position, desired, ref velocity, smoothTime);
+        transform.position = Vector3.SmoothDamp(followPos, desired, ref velocity, smoothTime);
+
+        Vector3 shake = Vector3.zero;
+        if(shakeTimer > 0f)
+        {
+            shakeTimer -= Time.deltaTime;
+            shake = (Vector3)(Random.insideUnitCircle * shakePower);
+        }
+        transform.position = followPos + shake;
+    }
+
+    // 치명타, 파괴 때 이펙트매니저가 호출하는 화면 흔들림
+    public void Shake(float power, float time)
+    {
+        shakePower = power;
+        shakeTimer = time;
     }
 }
