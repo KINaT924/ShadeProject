@@ -70,7 +70,7 @@ public class UniqueSlot : MonoBehaviour
         titleText.text = info.title;
         descText.text = info.desc;
         lvText.text = $"LV {info.lv}";
-        costText.text = info.IsMax ? "MAX" : info.Cost.ToString("N0");
+        costText.text = info.IsMax ? "MAX" : NumFormat.Short(info.Cost);
         btn.interactable = !info.IsMax && rebirthMng.Coin >= info.Cost;
     }
 }

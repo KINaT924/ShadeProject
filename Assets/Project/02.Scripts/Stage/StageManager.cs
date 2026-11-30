@@ -40,6 +40,8 @@ public class StageManager : MonoBehaviour
     RegionData CurRegion => regions[regionIdx % regions.Length];        // 지역 수로 나눈 나머지, 반복 체크용
     int Loop => regionIdx / regions.Length;                             // 몇 바퀴 째인지 체크
     public int Mapidx => regionIdx % regions.Length;                    // 현재 지역 종류, BGM 연결용
+    public int RegionIdx => regionIdx;      // 저장용 현재 지역 번호
+    public int StageIdx => stageIdx;        // 저장영 현재 스테이지 번호
 
     private void OnEnable()
     {
@@ -144,5 +146,12 @@ public class StageManager : MonoBehaviour
         regionIdx = 0;
         stageIdx = 0;
         StartStage();
+    }
+
+    // 진행 위치를 저장
+    public void Load(int savedRegion, int savedStage)
+    {
+        regionIdx = savedRegion;
+        stageIdx = savedStage;
     }
 }

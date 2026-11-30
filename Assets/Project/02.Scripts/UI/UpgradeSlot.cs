@@ -18,17 +18,30 @@ public class UpgradeSlot : MonoBehaviour
     [SerializeField] TMP_Text lvText;       // 현재 레벨
     [SerializeField] TMP_Text costText;     // 다음 강화 비용
     [SerializeField] Button btn;            // 강화 버튼
+    [SerializeField] Image speedFill;       // 공격 쿨타임 게이지
+    [SerializeField] Image[] gradePips;     // 등급 5칸
+    [SerializeField] Sprite pipOn;          // 채워진 등급 칸
+    [SerializeField] Sprite pipOff;         // 빈 등급 칸
+    [SerializeField] Button mergeBtn;       // 합성 버튼 (삽 슬롯은 비워둠)
+    [SerializeField] TMP_Text mergeText;    // 합성 / 취소
 
     private void OnEnable()
     {
+        if (mergeBtn != null)
+            mergeBtn.onClick.AddListener(OnClickMerge);
+
         // 혼이나 업그레이드 변경점이 있다면 갱신 알림
         soulMng.SoulChanged += HandleSoulChanged;
         upgradeMng.Upgraded += HandleUpgraded;
         btn.onClick.AddListener(OnClickUpgrade);
+        Refresh();
     }
 
     private void OnDisable()
     {
+        if (mergeBtn != null)
+            mergeBtn.onClick.RemoveListener(OnClickMerge);
+
         // 연결 해제
         soulMng.SoulChanged -= HandleSoulChanged;
         upgradeMng.Upgraded -= HandleUpgraded;
@@ -38,6 +51,11 @@ public class UpgradeSlot : MonoBehaviour
     private void Start()
     {
         Refresh();
+    }
+
+    private void Update()
+    {
+        speedFill.fillAmount = upgradeMng.Get(idx).weapon.CooldownRate;
     }
 
     // 버튼을 눌렀을 때 호출
@@ -59,13 +77,34 @@ public class UpgradeSlot : MonoBehaviour
             Refresh();
     }
 
+    // 합성 버튼을 눌렀을 때 호출
+    void OnClickMerge()
+    {
+        upgradeMng.PickMerge(idx);
+    }
+
     // 글자와 버튼의 활성 상탱를 현재 값으로 갱신하는 메소드
     void Refresh()
     {
         UpgradeManager.UpgradeInfo info = upgradeMng.Get(idx);
 
         lvText.text = $"LV {info.lv}";
-        costText.text = info.IsMax ? "MAX" : info.Cost.ToString("N0");
-        btn.interactable = !info.IsMax && soulMng.Soul >= info.Cost;
+        // 합성 무기는 레벨 글자를 금색으로
+        lvText.color = info.isFused ? new Color32(240, 210, 122, 255) : Color.white;
+
+        // 레벨 10당 등급 1칸
+        for (int i = 0; i < gradePips.Length; i++)
+            gradePips[i].sprite = i < info.Grade ? pipOn : pipOff;
+
+        // 최고 등급 랜턴만 합성 버튼 표시, 먼저 고른 슬롯은 취소
+        if (mergeBtn != null)
+        {
+            mergeBtn.gameObject.SetActive(upgradeMng.CanMerge(idx));
+            mergeText.text = upgradeMng.Pick == idx ? "취소" : "합성";
+        }
+
+        long cost = upgradeMng.CostOf(idx);
+        costText.text = info.IsMax ? "MAX" : NumFormat.Short(cost);
+        btn.interactable = !info.IsMax && soulMng.Soul >= cost;
     }
 }

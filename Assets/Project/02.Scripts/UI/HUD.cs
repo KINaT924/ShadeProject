@@ -11,11 +11,13 @@ public class HUD : MonoBehaviour
     [Header("레퍼런스")]
     [SerializeField] SoulManager soulMng;       // 혼 변경을 받을 참조
     [SerializeField] StageManager stageMng;     // 스테이지, 할당량 을 받을 참조
+    [SerializeField] RebirthManager rebirthMng; // 환생 재화 변경을 받을 참조
 
     [Header("표시 텍스트")]
     [SerializeField] TMP_Text soulText;         // 보유 혼
     [SerializeField] TMP_Text stageText;        // 스테이지 진행도
     [SerializeField] TMP_Text quotaText;        // 현재 할당량
+    [SerializeField] TMP_Text coinText;         // 보유 환생 재화
 
     private void OnEnable()
     {
@@ -23,6 +25,7 @@ public class HUD : MonoBehaviour
         soulMng.SoulChanged += UpdateSoul;
         stageMng.StageChanged += UpdateStage;
         stageMng.QuotaChanged += UpdateQuota;
+        rebirthMng.CoinChanged += UpdateCoin;
     }
 
     private void OnDisable()
@@ -31,12 +34,19 @@ public class HUD : MonoBehaviour
         soulMng.SoulChanged -= UpdateSoul;
         stageMng.StageChanged -= UpdateStage;
         stageMng.QuotaChanged -= UpdateQuota;
+        rebirthMng.CoinChanged -= UpdateCoin;
     }
 
     // 혼 보유량에 변경점이 생기면 호출
     void UpdateSoul(long soul)
     {
-        soulText.text = soul.ToString("N0");
+        soulText.text = NumFormat.Short(soul);
+    }
+
+    // 환생 재화 보유량에 변경점이 생기면 호출
+    void UpdateCoin(long coin)
+    {
+        coinText.text = NumFormat.Short(coin);
     }
 
     // 스테이지에 변경점이 생기면 호출

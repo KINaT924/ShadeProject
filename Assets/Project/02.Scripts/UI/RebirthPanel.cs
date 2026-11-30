@@ -52,8 +52,8 @@ public class RebirthPanel : MonoBehaviour
     void Refresh()
     {
         conditionText.text = $"{rebirthMng.NeedRegion} - 1 도달 시 환생 가능 (현재{stageMng.StageName})";
-        rewardText.text = $"+{rebirthMng.RewardPreview:N0}";
-        coinText.text = rebirthMng.Coin.ToString("N0");
+        rewardText.text = "+" + NumFormat.Short(rebirthMng.RewardPreview);
+        coinText.text = NumFormat.Short(rebirthMng.Coin);
         btn.interactable = rebirthMng.CanRebirth;
     }
 }

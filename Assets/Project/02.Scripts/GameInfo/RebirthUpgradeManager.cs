@@ -38,6 +38,7 @@ public class RebirthUpgradeManager : MonoBehaviour
     [Header("레퍼런스")]
     [SerializeField] RebirthManager rebirthMng;             // 환생 재화를 소비할 매니저 참조
     [SerializeField] SoulManager soulMng;                   // 추가 보상 배율을 전달하기 위한 매니저 참조
+    [SerializeField] LanternManager lanternMng;             // 무기 슬롯 증가 레벨만큼 해금 칸 열기
     [SerializeField] WeaponBase[] weapons;                  // 강화를 적용받을 무기 참조
 
     [Header("강화 관련")]
@@ -45,7 +46,9 @@ public class RebirthUpgradeManager : MonoBehaviour
     public event Action<int> Upgraded;                      // 강화 성공 알림용
 
     public RebirthUpgradeInfo Get(int idx) => upgrades[idx];        // 슬롯을 통한 정보 읽기
-    public int SlotCount => 1 + (int)TotalAll(eREBIRTH.SLOT);       // 무기 슬롯 수
+    public int Count => upgrades.Length;                        // 저장된 강화 개수
+    public int NeedRebirth(int idx) => upgrades[idx].type == eREBIRTH.SLOT ? upgrades[idx].lv + 2 : 0;     // 기본 1칸 다음부터라 2번째 칸 = 환생 2회
+    public bool IsLocked(int idx) => !upgrades[idx].IsMax && rebirthMng.RebirthCount < NeedRebirth(idx);   // 환생 횟수 조건 미달 여부 확인
 
     private void Start()
     {
@@ -58,6 +61,8 @@ public class RebirthUpgradeManager : MonoBehaviour
         // 최대 레벨이거나 재화가 부족할시 false 반환
         RebirthUpgradeInfo info = upgrades[idx];
         if (info.IsMax)
+            return false;
+        if (IsLocked(idx))
             return false;
         if (!rebirthMng.TrySpend(info.Cost))
             return false;
@@ -94,5 +99,6 @@ public class RebirthUpgradeManager : MonoBehaviour
             w.SetKeeperBonus(atkPer, spdPer, criPlus);
 
         soulMng.SetRewardBonus(TotalAll(eREBIRTH.REWARD));
+        lanternMng.SetAllowed((int)TotalAll(eREBIRTH.SLOT));
     }
 }

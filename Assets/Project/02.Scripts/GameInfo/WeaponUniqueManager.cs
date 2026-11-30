@@ -33,6 +33,8 @@ public class WeaponUniqueManager : MonoBehaviour
     public event Action<int> Upgraded;              // 강화 성공 알림
 
     public UniqueInfo Get(int idx) => uniques[idx];
+    public int Count => uniques.Length;             // 저장용 강화 개수
+
 
     private void Start()
     {

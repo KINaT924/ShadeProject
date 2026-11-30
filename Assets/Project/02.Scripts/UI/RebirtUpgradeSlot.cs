@@ -67,9 +67,15 @@ public class RebirtUpgradeSlot : MonoBehaviour
 
         titleText.text = info.title;
         lvText.text = $"LV {info.lv}";
-        valueText.text = info.type == eREBIRTH.SLOT ? $"+{info.Total:0}" : $"+{info.Total * 100f:0}%";      // SLOT은 개수 + 1, 나머지는 + 10%로 표시
-        costText.text = info.IsMax ? "MAX" : info.Cost.ToString("N0");
 
-        btn.interactable = !info.IsMax && rebirthMng.Coin >= info.Cost;
+        // 무기 슬롯은 환생 횟수가 모자라면 조건을 보여주고 잠금
+        bool locked = upMng.IsLocked(idx);
+        if (locked)
+            valueText.text = $"조건 : 환생 {upMng.NeedRebirth(idx)}회";
+        else
+            valueText.text = info.type == eREBIRTH.SLOT ? $"+{info.Total:0}" : $"+{info.Total * 100f:0}%";
+
+        btn.interactable = !locked && !info.IsMax && rebirthMng.Coin >= info.Cost;
+        costText.text = info.IsMax ? "MAX" : NumFormat.Short(info.Cost);
     }
 }

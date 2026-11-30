@@ -56,6 +56,6 @@ public class StatPanel : MonoBehaviour
         criMulText.text = $"x{weapon.CriMultiple:0.0}";
         rewardText.text = $"{soulMng.RewardMul * 100f:0}%";
         rebirthText.text = rebirthMng.RebirthCount.ToString("N0");
-        coinText.text = rebirthMng.Coin.ToString("N0");
+        coinText.text = NumFormat.Short(rebirthMng.Coin);
     }
 }

@@ -68,7 +68,7 @@ public class SoulManager : MonoBehaviour
         soul += amount;
         SoulChanged?.Invoke(soul);
     }
-    
+
     // 환생할 때 호출되는 메소드
     public void ResetSoul()
     {
@@ -87,5 +87,11 @@ public class SoulManager : MonoBehaviour
         soul -= cost;
         SoulChanged?.Invoke(soul);
         return true;
+    }
+
+    // 저장된 혼 보유량을 세이브
+    public void Load(long savedSoul)
+    {
+        soul = savedSoul;
     }
 }

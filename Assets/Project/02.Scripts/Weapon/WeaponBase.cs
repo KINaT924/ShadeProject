@@ -32,7 +32,7 @@ public abstract class WeaponBase : MonoBehaviour
     public float CriMultiple => criMultiple;                        // UI 표시 치확 배율
     public float AttackInterval => attackInterval;                  // UI 표시 현재 공속
     public float Range => range;                                    // 사거리를 읽기 위한 프로퍼티
-
+    public float CooldownRate => attackInterval > 0f ? 1f - Mathf.Clamp01(cooldownTimer / attackInterval) : 1f;     // UI 쿨타임 게이지
 
     // 게임 시작 시 스탯을 인스펙터에 입력된 값으로 기본값으로 설정
     protected virtual void Awake()

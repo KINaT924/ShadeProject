@@ -21,7 +21,7 @@ public class DmgText : MonoBehaviour
     public void Init(float dmg, bool isCri)
     {
         // 나타날 숫자와 색을 정함
-        txt.text = dmg.ToString("N0");
+        txt.text = NumFormat.Short(dmg);
         txt.color = isCri ? criColor : normalColor;
 
         // 위치

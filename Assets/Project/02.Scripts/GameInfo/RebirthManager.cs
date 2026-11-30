@@ -68,4 +68,11 @@ public class RebirthManager : MonoBehaviour
         CoinChanged?.Invoke(coin);
         return true;
     }
+
+    // 환생 재화와 환생횟수를 저장
+    public void Load(long savedCoin, int savedCount)
+    {
+        coin = savedCoin;
+        rebirthCount = savedCount;
+    }
 }
