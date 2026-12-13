@@ -839,14 +839,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 825591759962374225}
     m_Modifications:
-    - target: {fileID: 4391177257321243548, guid: e909879890ed74f40b0914222dfb6950, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 21300000, guid: 20768b254e514e71a804ca1077aef8e7, type: 3}
     - target: {fileID: 1114862134548222284, guid: e909879890ed74f40b0914222dfb6950, type: 3}
       propertyPath: m_Name
       value: UpgradeSlot_2
       objectReference: {fileID: 0}
+    - target: {fileID: 4391177257321243548, guid: e909879890ed74f40b0914222dfb6950, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 20768b254e514e71a804ca1077aef8e7, type: 3}
     - target: {fileID: 5324174522568497369, guid: e909879890ed74f40b0914222dfb6950, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1862,10 +1862,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 825591759962374225}
     m_Modifications:
-    - target: {fileID: 4391177257321243548, guid: e909879890ed74f40b0914222dfb6950, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 21300000, guid: 151553f0263d4417b15e99234ad52fcc, type: 3}
     - target: {fileID: 1114862134548222284, guid: e909879890ed74f40b0914222dfb6950, type: 3}
       propertyPath: m_Name
       value: UpgradeSlot_4
@@ -1874,6 +1870,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4391177257321243548, guid: e909879890ed74f40b0914222dfb6950, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 151553f0263d4417b15e99234ad52fcc, type: 3}
     - target: {fileID: 5324174522568497369, guid: e909879890ed74f40b0914222dfb6950, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -2912,14 +2912,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 825591759962374225}
     m_Modifications:
-    - target: {fileID: 4391177257321243548, guid: e909879890ed74f40b0914222dfb6950, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 21300000, guid: aaec98bddf2b4fcc8ca48b2241a699eb, type: 3}
     - target: {fileID: 1114862134548222284, guid: e909879890ed74f40b0914222dfb6950, type: 3}
       propertyPath: m_Name
       value: UpgradeSlot_3
       objectReference: {fileID: 0}
+    - target: {fileID: 4391177257321243548, guid: e909879890ed74f40b0914222dfb6950, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: aaec98bddf2b4fcc8ca48b2241a699eb, type: 3}
     - target: {fileID: 5324174522568497369, guid: e909879890ed74f40b0914222dfb6950, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -3952,9 +3952,9 @@ MonoBehaviour:
   bgmSrc: {fileID: 1706017064}
   sfxSrc: {fileID: 1706017064}
   bgms:
-  - {fileID: 8300000, guid: 8316875f55625bc4ab451dafaa447c03, type: 3}
-  - {fileID: 8300000, guid: e5a71e996203b3145b4d65e42d100ed0, type: 3}
-  - {fileID: 8300000, guid: d1b94be50c7a1e348945901473e968a3, type: 3}
+  - {fileID: 8300000, guid: 2cd0bc6d378bfce4ea55014d212e2300, type: 3}
+  - {fileID: 8300000, guid: 2cd0bc6d378bfce4ea55014d212e2300, type: 3}
+  - {fileID: 8300000, guid: 2cd0bc6d378bfce4ea55014d212e2300, type: 3}
   sfxs:
   - {fileID: 8300000, guid: f5d0c1cdaa3b36845b1efc64c1ac7f1a, type: 3}
   - {fileID: 8300000, guid: 915a14bf877646a488361189a50c0500, type: 3}
@@ -4601,10 +4601,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 825591759962374225}
     m_Modifications:
-    - target: {fileID: 4391177257321243548, guid: e909879890ed74f40b0914222dfb6950, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 21300000, guid: d39dd67d2d5c44a9ab86834e0a51382d, type: 3}
     - target: {fileID: 408117435512993873, guid: e909879890ed74f40b0914222dfb6950, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -4621,6 +4617,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4391177257321243548, guid: e909879890ed74f40b0914222dfb6950, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: d39dd67d2d5c44a9ab86834e0a51382d, type: 3}
     - target: {fileID: 5324174522568497369, guid: e909879890ed74f40b0914222dfb6950, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
